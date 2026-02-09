@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website QNA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#eef1f6;
+  --card:#ffffff;
+  --text:#222;
+  --btn:#2563eb;
+}
+
+.love{
+  --bg:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  --card:rgba(255,255,255,0.92);
+  --text:#444;
+  --btn:#ff5e78;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Inter',sans-serif;
+  overflow:hidden;
+  transition:background 1.2s ease;
+}
+
+/* 📦 BOX LEBIH KECIL */
+.box{
+  width:88%;
+  max-width:340px;
+  background:var(--card);
+  padding:22px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 12px 28px rgba(0,0,0,.15);
+  animation:boxIn .6s cubic-bezier(.2,.8,.2,1);
+  z-index:2;
+  transition:background .8s ease, box-shadow .8s ease;
+}
+
+.love .box{
+  box-shadow:0 20px 40px rgba(255,94,120,.35);
+}
+
+h1{
+  margin:8px 0 12px;
+  font-size:24px;
+}
+
+.love h1{
+  font-family:'Pacifico',cursive;
+  color:#ff5e78;
+}
+
+p{
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--text);
+  animation:textIn .6s ease;
+}
+
+input{
+  width:92%;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid #ccc;
+  margin:14px 0;
+  font-size:15px;
+}
+
+/* 🎯 BUTTON MICRO INTERACTION */
+button{
+  padding:11px 26px;
+  border:none;
+  border-radius:999px;
+  background:var(--btn);
+  color:white;
+  font-size:15px;
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease,
+    background .4s ease;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+
+button:active{
+  transform:scale(.92);
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.option{
+  width:92%;
+  margin:8px auto;
+  display:block;
+}
+
+/* ✨ ANIMATIONS */
+@keyframes boxIn{
+  from{opacity:0; transform:translateY(18px) scale(.96)}
+  to{opacity:1; transform:translateY(0) scale(1)}
+}
+
+@keyframes textIn{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* ❤️ LOVE MODE ELEMENTS */
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:16px;
+  opacity:.65;
+  animation:fall linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body id="body">
+
+<div class="box" id="content">
+  <h1>Website QNA</h1>
+  <p>Masukkan nama kamu</p>
+  <input id="name" placeholder="Nama kamu">
+  <button onclick="cekNama()">Next</button>
+</div>
+
+<script>
+const body=document.getElementById("body");
+const c=document.getElementById("content");
+let loveMode=false;
+
+/* ❤️ HATI JATUH (HALUS & PELAN) */
+setInterval(()=>{
+  if(!loveMode) return;
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(6+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+},700);
+
+function ganti(html){
+  c.style.opacity=0;
+  setTimeout(()=>{
+    c.innerHTML=html;
+    c.style.opacity=1;
+  },150);
+}
+
+function cekNama(){
+  const n=document.getElementById("name").value.trim().toLowerCase();
+  if(n==="uri"||n==="fitri"||n==="hudria"||n==="fitri uri hudria"){
+    ganti(`
+      <p><b>Kamu orang yang dicari cari untuk QNA ini</b></p>
+      <button onclick="step2()">Nextt</button>
+    `);
+  }else{
+    ganti(`<p><b>Berarti QNA ini bukan buat kamu</b></p>`);
+  }
+}
+
+function step2(){
+  ganti(`
+    <p><b>Ini pesan dari Nafis si ganteng</b></p>
+    <button onclick="step3()">Nextt</button>
+  `);
+}
+
+function step3(){
+  ganti(`
+    <p><b>kira kira pesan apa yang nafis pengen kasih liat ke kamu ya?</b></p>
+    <button class="option" onclick="salah()">1. Motivasi</button>
+    <button class="option" onclick="salah()">2. Curhat</button>
+    <button class="option" onclick="salah()">3. Kata kata hari ini</button>
+  `);
+}
+
+function salah(){
+  ganti(`
+    <p><b>yang benar adalah ini Pesan Cinta</b></p>
+    <button onclick="siap()">Siap siap!</button>
+  `);
+}
+
+function siap(){
+  loveMode=true;
+  body.classList.add("love");
+  ganti(`
+<p>
+Uri,<br><br>
+alasan aku suka sama kamu karena kita sefrekuensi kalau bahas sesuatu,
+kayak sejarah, geografi, inggris, paskibra, dll.
+kamu juga Paskibra kayak aku,
+kamu juga tertarik sama bahasa inggris walau sering malas,
+dan kamu juga tipe cewek yang aku cari,
+dari <b>Short Hair</b>, pintar, dan imut (asli).
+<br><br>
+dan walau aku confess ke kamu,
+ini cuma confess kok, bukan ingin dicintai,
+ya setidaknya aku sudah menyampaikan.
+aku tau kamu belum move on,
+tapi suatu saat aku yakin kamu bakal jatuh cinta ke aku.
+karena yakinlah aku bakal jadi orang
+yang selalu kamu cari nanti.
+<br><br>
+jadi tunggu ya,
+kita tetap jadi teman dekat terus
+sampai kamu benar-benar jatuh cinta sama aku.
+walau butuh waktu lama,
+aku bakal ada di sisimu terus.
+aku serius.
+<br><br>
+pesan terakhir ini adalah,<br>
+<b>I Love You Uri.</b>
+</p>
+    <button onclick="akhir()">Nextt</button>
+  `);
+}
+
+function akhir(){
+  ganti(`<h1>see you soon</h1><p>in our chat🥰</p>`);
+}
+</script>
+
+</body>
+</html>
